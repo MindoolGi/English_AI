@@ -7,14 +7,16 @@ RUN npm run build
 
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
-FROM python:3.15.2-slim AS python
+FROM python:3.15.3-slim AS python
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-cache --compile-bytecode --python /usr/local/bin/python
 
-FROM python:3.15.2-slim
-RUN useradd --system --uid 10001 --no-create-home app
+FROM python:3.15.3-slim
+# The app never installs packages, and pip bundles libraries that need their own updates.
+RUN pip uninstall --yes --root-user-action=ignore pip \
+  && useradd --system --uid 10001 --no-create-home app
 WORKDIR /app
 COPY --from=python /app/.venv ./.venv
 COPY --from=web /build/dist ./web/dist
