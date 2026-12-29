@@ -8,8 +8,7 @@
   --on-accent: light-dark(#ffffff, #10201a);
   --line: light-dark(#d5ddd8, #34403a);
 
-  font-family:
-    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
