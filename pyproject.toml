@@ -1,0 +1,51 @@
+[project]
+name = "english-ai"
+version = "0.1.0"
+description = "English learning web app for Korean speakers"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+  "alembic>=1.20,<2",
+  "fastapi>=0.170,<0.171",
+  "psycopg[binary]>=3.3,<4",
+  "pydantic-settings>=2.16,<3",
+  "sqlalchemy>=2.1,<2.2",
+  "uvicorn>=0.58,<0.59",
+]
+
+[dependency-groups]
+dev = [
+  "httpx2>=2.18,<3",
+  "mypy>=2.5,<3",
+  "pip-audit>=2.10,<3",
+  "pytest>=9.2,<10",
+  "pytest-cov>=7.1,<8",
+  "ruff>=0.17,<0.18",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+files = ["server", "migrations", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["server"]
+omit = ["server/__main__.py"]

@@ -1,0 +1,15 @@
+# Allow only what the image needs, so secrets and local files cannot leak in.
+*
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!server/
+!migrations/
+!web/
+**/__pycache__
+web/node_modules
+web/dist
+web/e2e
+web/coverage
+web/test-results
+web/playwright-report
